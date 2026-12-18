@@ -7,7 +7,10 @@ import { STATUSES, STATUS_LABEL } from "@/lib/format";
 export function QuickAdd({ open, onOpenChange }: { open: boolean; onOpenChange: (o: boolean) => void }) {
   async function submit(fd: FormData) {
     const r = await createPurchase(fd);
-    if (r?.error) return toast.error(r.error);
+    if (r?.error) {
+      toast.error(r.error);
+      return;
+    }
     toast.success("Purchase added");
     onOpenChange(false);
   }
